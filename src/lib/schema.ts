@@ -157,6 +157,31 @@ export function itemListSchema(items: { name: string; url: string }[]) {
   };
 }
 
+export interface VideoLike {
+  title: string;
+  description: string;
+  /** ISO 8601 duration, e.g. PT32S. */
+  duration: string;
+  /** ISO 8601 date. */
+  uploadDate: string;
+}
+
+/** `absContent` and `absThumb` must be absolute — Google discards relative URLs. */
+export function videoSchema(v: VideoLike, absContent: string, absThumb: string, siteUrl: string) {
+  return {
+    '@context': CTX,
+    '@type': 'VideoObject',
+    name: v.title,
+    description: v.description,
+    thumbnailUrl: absThumb,
+    contentUrl: absContent,
+    uploadDate: v.uploadDate,
+    duration: v.duration,
+    inLanguage: 'uk',
+    publisher: { '@id': organizationId(siteUrl) },
+  };
+}
+
 export interface ArticleLike {
   /** The article's own headline — not the <title>, which carries the brand suffix. */
   headline: string;

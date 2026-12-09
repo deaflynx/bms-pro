@@ -102,4 +102,13 @@ describe('homepage', () => {
     expect(types).toContain('WebSite');
     expect(types).toContain('ItemList');
   });
+
+  it('loops the BMS m reel in the hero without fetching it up front', () => {
+    const loop = markup.match(/<video[^>]*data-loop[^>]*>/)?.[0] ?? '';
+    expect(loop).toContain('muted');
+    expect(loop).toContain('preload="none"');
+    expect(loop).not.toContain('autoplay');
+    expect(markup).toContain('/assets/video/bms-m-reel-loop.mp4');
+    expect(markup).toContain('/assets/video/bms-m-reel.mp4');
+  });
 });

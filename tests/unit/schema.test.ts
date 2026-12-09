@@ -9,6 +9,7 @@ import {
   organizationId,
   organizationSchema,
   productSchema,
+  videoSchema,
   websiteSchema,
 } from '../../src/lib/schema';
 
@@ -206,5 +207,25 @@ describe('every builder', () => {
       expect(round['@context']).toBe(CTX);
       expect(round['@type']).toBeTruthy();
     }
+  });
+});
+
+describe('videoSchema', () => {
+  const s = videoSchema(
+    { title: 'BMS m у роботі', description: 'Сеанс удома', duration: 'PT32S', uploadDate: '2026-12-09' },
+    'https://bms-pro.com.ua/assets/video/bms-m-reel.mp4',
+    'https://bms-pro.com.ua/assets/video/bms-m-reel-poster.webp',
+    SITE_URL,
+  );
+  it('carries the fields Google needs for a video result', () => {
+    expect(s['@type']).toBe('VideoObject');
+    expect(s.name).toBe('BMS m у роботі');
+    expect(s.thumbnailUrl).toMatch(/^https:\/\//);
+    expect(s.contentUrl).toMatch(/\.mp4$/);
+    expect(s.uploadDate).toBe('2026-12-09');
+    expect(s.duration).toBe('PT32S');
+  });
+  it('credits the one organisation', () => {
+    expect(s.publisher).toEqual({ '@id': ORG });
   });
 });

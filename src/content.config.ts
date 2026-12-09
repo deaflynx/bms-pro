@@ -23,6 +23,18 @@ const products = defineCollection({
     included: z.array(z.object({ item: z.string(), qty: z.number().int() })).default([]),
     documents: z.array(z.enum(DOC_TYPES)).default([]),
     order: z.number().int(),
+    /** Self-hosted demo reel: the full cut plays with sound, the loop is a silent lighter copy for the hero. */
+    video: z
+      .object({
+        src: z.string(),
+        loop: z.string(),
+        poster: z.string(),
+        title: z.string(),
+        description: z.string(),
+        duration: z.string().regex(/^PT\d+S$/),
+        uploadDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+      })
+      .optional(),
   }),
 });
 

@@ -193,6 +193,23 @@ describe('product pages', () => {
   it('never ships an iframe', () => {
     for (const s of SLUGS) expect(page(s), s).not.toContain('<iframe');
   });
+
+  it('shows the BMS m reel, loading nothing but the poster until play', () => {
+    const video = markup('bms-m').match(/<video[^>]*>/)?.[0] ?? '';
+    expect(video).toContain('preload="none"');
+    expect(video).toContain('controls');
+    expect(markup('bms-m')).toContain('/assets/video/bms-m-reel.mp4');
+    const v = jsonLd(page('bms-m')).find((b) => b['@type'] === 'VideoObject');
+    expect(v.contentUrl).toMatch(/^https:\/\/.*\/assets\/video\/bms-m-reel\.mp4$/);
+    expect(v.thumbnailUrl).toMatch(/^https:\/\//);
+  });
+
+  it('adds no video section to models without a reel', () => {
+    for (const s of SLUGS.filter((x) => x !== 'bms-m')) {
+      expect(page(s), s).not.toContain('<video');
+      expect(jsonLd(page(s)).find((b) => b['@type'] === 'VideoObject'), s).toBeUndefined();
+    }
+  });
 });
 
 describe('products catalogue', () => {

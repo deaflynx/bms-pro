@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PRICE_NOTE, formatPrice } from '../../src/lib/format';
+import { PRICE_NOTE, formatClock, formatPrice } from '../../src/lib/format';
 
 const THIN = ' ';
 const NBSP = ' ';
@@ -26,5 +26,13 @@ describe('formatPrice', () => {
 
   it('labels prices as approximate, per the spec', () => {
     expect(PRICE_NOTE).toBe('орієнтовна ціна');
+  });
+});
+
+describe('formatClock', () => {
+  it('shows minutes and zero-padded seconds', () => {
+    expect(formatClock('PT32S')).toBe('0:32');
+    expect(formatClock('PT95S')).toBe('1:35');
+    expect(formatClock('PT5S')).toBe('0:05');
   });
 });

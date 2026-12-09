@@ -1,0 +1,41 @@
+---
+import { url } from '../lib/site';
+
+interface Props {
+  video: { src: string; poster: string; title: string };
+}
+const { video } = Astro.props;
+---
+
+<!-- preload="none": only the poster loads until someone presses play. -->
+<div class="product-video">
+  <video
+    controls
+    playsinline
+    preload="none"
+    poster={url(video.poster)}
+    width="720"
+    height="1280"
+    aria-label={video.title}
+  >
+    <source src={url(video.src)} type="video/mp4" />
+  </video>
+</div>
+
+<style>
+  .product-video {
+    /* never taller than 80% of the screen, so the controls stay in view */
+    width: min(100%, 340px, 45vh);
+    aspect-ratio: 9 / 16;
+    border-radius: var(--r);
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    background: #080d10;
+  }
+  .product-video video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>

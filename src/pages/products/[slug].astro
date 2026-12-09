@@ -5,11 +5,12 @@ import CompareLink from '../../components/CompareLink.astro';
 import Disclaimer from '../../components/Disclaimer.astro';
 import Gallery from '../../components/Gallery.astro';
 import JsonLd from '../../components/JsonLd.astro';
+import ProductVideo from '../../components/ProductVideo.astro';
 import SpecTiles from '../../components/SpecTiles.astro';
 import Base from '../../layouts/Base.astro';
-import { PRICE_NOTE, formatPrice } from '../../lib/format';
+import { PRICE_NOTE, formatClock, formatPrice } from '../../lib/format';
 import { frequencyLabel, instrumentFor } from '../../lib/instrument';
-import { breadcrumbSchema, productSchema } from '../../lib/schema';
+import { breadcrumbSchema, productSchema, videoSchema } from '../../lib/schema';
 import { SITE, url } from '../../lib/site';
 
 export async function getStaticPaths() {
@@ -48,6 +49,7 @@ const crumbSchema = breadcrumbSchema(
 );
 
 const { Content } = await render(product);
+
 ---
 
 <Base
@@ -59,6 +61,18 @@ const { Content } = await render(product);
   <Fragment slot="head">
     <JsonLd data={productSchema(d, abs, absImage, siteUrl)} />
     <JsonLd data={crumbSchema} />
+    {
+      d.video && (
+        <JsonLd
+          data={videoSchema(
+            d.video,
+            new URL(url(d.video.src), Astro.site).href,
+            new URL(url(d.video.poster), Astro.site).href,
+            siteUrl,
+          )}
+        />
+      )
+    }
   </Fragment>
 
   <div class="wrap"><Breadcrumbs trail={trail} /></div>
@@ -105,6 +119,21 @@ const { Content } = await render(product);
       <div class="prose"><Content /></div>
     </div>
   </section>
+
+  {
+    d.video && (
+      <section class="about">
+        <div class="wrap reel-grid">
+          <ProductVideo video={d.video} />
+          <div class="sec-head">
+            <p class="eyebrow">Відео · {formatClock(d.video.duration)}</p>
+            <h2>{d.name} у роботі</h2>
+            <p>{d.video.description}</p>
+          </div>
+        </div>
+      </section>
+    )
+  }
 
   {
     d.benefits.length > 0 && (
@@ -319,6 +348,22 @@ const { Content } = await render(product);
     }
   }
   .about-grid .sec-head {
+    margin-bottom: 0;
+  }
+  .reel-grid {
+    display: grid;
+    /* same width as ProductVideo's own cap — an auto track grows to fill the row */
+    grid-template-columns: min(340px, 45vh) minmax(0, 1fr);
+    gap: clamp(1.4rem, 4vw, 3.5rem);
+    align-items: center;
+  }
+  @media (max-width: 700px) {
+    .reel-grid {
+      grid-template-columns: 1fr;
+      justify-items: center;
+    }
+  }
+  .reel-grid .sec-head {
     margin-bottom: 0;
   }
   .prose {

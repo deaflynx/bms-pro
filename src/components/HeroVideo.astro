@@ -1,0 +1,160 @@
+---
+/**
+ * A silent, lighter copy loops beside the headline on wide screens; the full cut with
+ * sound opens in a dialog. Nothing but the poster is fetched until the script lets the
+ * loop play (wide screen, in view, no reduced-motion preference) or someone presses play.
+ * Any element with `data-video-open` on the page opens the dialog.
+ */
+import { formatClock } from '../lib/format';
+import { url } from '../lib/site';
+
+interface Props {
+  video: { src: string; loop: string; poster: string; title: string; duration: string };
+}
+const { video } = Astro.props;
+const poster = url(video.poster);
+---
+
+<figure class="hero-video">
+  <video
+    data-loop
+    src={url(video.loop)}
+    muted
+    loop
+    playsinline
+    preload="none"
+    poster={poster}
+    width="540"
+    height="960"
+    aria-hidden="true"
+  ></video>
+  <button type="button" data-video-open>
+    <i aria-hidden="true">▶</i> Дивитися зі звуком <span>{formatClock(video.duration)}</span>
+  </button>
+</figure>
+
+<dialog class="video-dialog" aria-label={video.title}>
+  <video src={url(video.src)} controls playsinline preload="none" poster={poster} width="720" height="1280"
+  ></video>
+  <form method="dialog"><button aria-label="Закрити відео">×</button></form>
+</dialog>
+
+<style>
+  /* the reel burns its captions into the lower third, so the button sits under it */
+  .hero-video {
+    flex: none;
+    margin: 0;
+    width: clamp(220px, 21vw, 272px);
+  }
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--r);
+    border: 1px solid var(--rule);
+    background: #080d10;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  }
+  .hero-video button {
+    margin: 0.8rem auto 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+    padding: 0.4rem 0.85rem 0.4rem 0.4rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 99px;
+    background: rgba(8, 13, 16, 0.8);
+    color: var(--paper);
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  .hero-video button:hover {
+    border-color: var(--led);
+  }
+  i {
+    width: 26px;
+    line-height: 26px;
+    border-radius: 50%;
+    background: var(--led);
+    color: #06232f;
+    font-style: normal;
+    font-size: 0.7rem;
+    text-align: center;
+  }
+  span {
+    font-family: var(--m);
+    font-size: 0.7rem;
+    color: var(--steel-2);
+  }
+  dialog {
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+  }
+  dialog::backdrop {
+    background: rgba(5, 8, 10, 0.86);
+  }
+  dialog video {
+    width: min(92vw, 88dvh * 9 / 16, 720px);
+    border-radius: var(--r);
+    background: #000;
+  }
+  dialog button {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--rule);
+    background: var(--panel-2);
+    color: var(--paper);
+    font-size: 1.4rem;
+    cursor: pointer;
+  }
+</style>
+
+<script>
+  const fig = document.querySelector<HTMLElement>('.hero-video');
+  const loop = fig?.querySelector('video');
+  const dialog = document.querySelector<HTMLDialogElement>('.video-dialog');
+  const full = dialog?.querySelector('video');
+  const wide = matchMedia('(min-width: 941px)');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let inView = false;
+
+  function sync() {
+    if (!loop) return;
+    if (wide.matches && !still.matches && inView && !dialog?.open) loop.play().catch(() => {});
+    else loop.pause();
+  }
+
+  if (fig) {
+    new IntersectionObserver(([e]) => {
+      inView = e.isIntersecting;
+      sync();
+    }).observe(fig);
+    wide.onchange = still.onchange = sync;
+  }
+
+  if (dialog && full) {
+    document.querySelectorAll('[data-video-open]').forEach((b) =>
+      b.addEventListener('click', () => {
+        dialog.showModal();
+        sync();
+        full.play().catch(() => {});
+      }),
+    );
+    dialog.onclose = () => {
+      full.pause();
+      sync();
+    };
+    // a click on the backdrop lands on the dialog itself
+    dialog.onclick = (e) => e.target === dialog && dialog.close();
+  }
+</script>

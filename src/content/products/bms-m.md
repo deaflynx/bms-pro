@@ -10,6 +10,14 @@ usage: Дім
 image: '/assets/img/bms-m-card.webp'
 gallery:
   ['/assets/img/bms-m-1.webp', '/assets/img/bms-m-2.webp', '/assets/img/bms-m-3.webp']
+video:
+  src: '/assets/video/bms-m-reel.mp4'
+  loop: '/assets/video/bms-m-reel-loop.mp4'
+  poster: '/assets/video/bms-m-reel-poster.webp'
+  title: 'BMS m у роботі: сеанс удома'
+  description: 'Як користуватися BMS m удома: вибір частоти 20–40 Гц на регуляторі й робота насадкою на шиї, лінії підборіддя, зоні під очима та чолі.'
+  duration: 'PT32S'
+  uploadDate: '2026-12-09'
 benefits:
   - 'Механічний принцип дії без електричного впливу на організм'
   - 'Локальна стимуляція окремих мʼязових груп'
