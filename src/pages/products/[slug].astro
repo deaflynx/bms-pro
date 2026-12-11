@@ -8,7 +8,7 @@ import JsonLd from '../../components/JsonLd.astro';
 import ProductVideo from '../../components/ProductVideo.astro';
 import SpecTiles from '../../components/SpecTiles.astro';
 import Base from '../../layouts/Base.astro';
-import { PRICE_NOTE, formatClock, formatPrice } from '../../lib/format';
+import { formatClock, formatPrice } from '../../lib/format';
 import { frequencyLabel, instrumentFor } from '../../lib/instrument';
 import { breadcrumbSchema, productSchema, videoSchema } from '../../lib/schema';
 import { SITE, url } from '../../lib/site';
@@ -54,7 +54,7 @@ const { Content } = await render(product);
 
 <Base
   title={`${d.name} — прилад біомеханічної стимуляції | BMS Pro`}
-  description={`${d.tagline}. Орієнтовна ціна ${formatPrice(d.price)}. Виробництво у Києві.`}
+  description={`${d.tagline}. Ціна ${formatPrice(d.price)}. Виробництво у Києві.`}
   canonicalPath={path}
   ogImage={`/og/${product.id}.png`}
 >
@@ -87,7 +87,7 @@ const { Content } = await render(product);
         <p class="tagline">{d.tagline}</p>
 
         <p class="price">
-          <b>{formatPrice(d.price)}</b><span>{PRICE_NOTE}</span>
+          <b>{formatPrice(d.price)}</b>
         </p>
 
         <ul class="chips">
@@ -282,10 +282,6 @@ const { Content } = await render(product);
     font-size: 1.9rem;
     font-weight: 700;
     color: var(--led);
-  }
-  .price span {
-    font-size: 0.76rem;
-    color: var(--steel-2);
   }
   .chips {
     display: flex;

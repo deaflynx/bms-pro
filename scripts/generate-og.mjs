@@ -44,8 +44,8 @@ const TEXT_MAX = 564;
 function overlay(name, price) {
   // rough advance width for the bold sans at a given size
   const size = Math.min(82, Math.floor(TEXT_MAX / (name.length * 0.56)));
-  const priceLine = price ? `${groupThousands(price)} ₴` : '20–40 Гц';
-  const noteLine = price ? 'орієнтовна ціна' : 'регульована частота';
+  const priceLine = price ? `${groupThousands(price)} $` : '20–40 Гц';
+  const noteLine = price ? '' : 'регульована частота';
 
   return Buffer.from(`<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
   <rect width="${W}" height="${H}" fill="${PANEL}"/>

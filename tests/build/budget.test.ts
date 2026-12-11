@@ -92,9 +92,10 @@ describe('required on every page', () => {
     expect(read(route)).toContain('не є медичними виробами');
   });
 
-  it.each(ROUTES)('/%s/ prices are never presented as final', (route) => {
+  it.each(ROUTES)('/%s/ shows no hryvnia price and no approximate label', (route) => {
     const html = read(route);
-    if (html.includes('₴')) expect(html).toContain('орієнтовна ціна');
+    expect(html).not.toContain('₴');
+    expect(html.toLowerCase()).not.toContain('орієнтовн');
   });
 });
 

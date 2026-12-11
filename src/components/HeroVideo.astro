@@ -1,8 +1,8 @@
 ---
 /**
- * A silent, lighter copy loops beside the headline on wide screens; the full cut with
- * sound opens in a dialog. Nothing but the poster is fetched until the script lets the
- * loop play (wide screen, in view, no reduced-motion preference) or someone presses play.
+ * A silent, lighter copy loops beside the headline (under it on narrow screens); the full
+ * cut with sound opens in a dialog. Nothing but the poster is fetched until the script lets
+ * the loop play (in view, no reduced-motion or data-saver preference) or someone presses play.
  * Any element with `data-video-open` on the page opens the dialog.
  */
 import { formatClock } from '../lib/format';
@@ -124,13 +124,13 @@ const poster = url(video.poster);
   const loop = fig?.querySelector('video');
   const dialog = document.querySelector<HTMLDialogElement>('.video-dialog');
   const full = dialog?.querySelector('video');
-  const wide = matchMedia('(min-width: 941px)');
+  const saveData = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   let inView = false;
 
   function sync() {
     if (!loop) return;
-    if (wide.matches && !still.matches && inView && !dialog?.open) loop.play().catch(() => {});
+    if (!saveData && !still.matches && inView && !dialog?.open) loop.play().catch(() => {});
     else loop.pause();
   }
 
@@ -139,7 +139,7 @@ const poster = url(video.poster);
       inView = e.isIntersecting;
       sync();
     }).observe(fig);
-    wide.onchange = still.onchange = sync;
+    still.onchange = sync;
   }
 
   if (dialog && full) {

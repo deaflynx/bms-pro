@@ -2,13 +2,13 @@
 name: BMS Quadro
 tagline: Роликовий вузол для професійного опрацювання спини
 zones: ['Спина', 'Руки', 'Ноги']
-price: 83000
+price: 2000
 channels: 'Роликовий вузол'
 indicator: roller
 control: 'Аналоговий регулятор + виносний пульт'
 usage: Кабінет, реабілітація
 image: '/assets/img/bms-quadro-card.webp'
-gallery: ['/assets/img/bms-quadro-1.webp', '/assets/img/bms-quadro-2.webp', '/assets/img/bms-quadro-3.webp']
+gallery: ['/assets/img/bms-quadro-1.webp', '/assets/img/bms-quadro-2.webp']
 specs:
   'Споживана потужність': '≤15 ВА'
   'Частота коливань': '20–35 Гц'

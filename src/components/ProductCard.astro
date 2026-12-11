@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { PRICE_NOTE, formatPrice } from '../lib/format';
+import { formatPrice } from '../lib/format';
 import { url } from '../lib/site';
 
 interface Props {
@@ -22,7 +22,7 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3';
       <Heading class="name">{d.name}</Heading>
       <p class="zone">{d.zones.join(', ')}</p>
       <p class="desc">{d.tagline}</p>
-      <p class="price"><b>{formatPrice(d.price)}</b><span>{PRICE_NOTE}</span></p>
+      <p class="price"><b>{formatPrice(d.price)}</b></p>
       <span class="more">
         Детальніше
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
@@ -105,10 +105,6 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3';
     font-family: var(--m);
     font-size: 1.16rem;
     font-weight: 700;
-  }
-  .price span {
-    font-size: 0.72rem;
-    color: var(--steel-2);
   }
   .more {
     margin-top: 0.9rem;

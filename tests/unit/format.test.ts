@@ -1,17 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { PRICE_NOTE, formatClock, formatPrice } from '../../src/lib/format';
+import { formatClock, formatPrice } from '../../src/lib/format';
 
 const THIN = ' ';
 const NBSP = ' ';
 
 describe('formatPrice', () => {
-  it('groups thousands and appends the hryvnia sign', () => {
-    expect(formatPrice(24000)).toBe(`24${THIN}000${NBSP}₴`);
-    expect(formatPrice(83000)).toBe(`83${THIN}000${NBSP}₴`);
+  it('groups thousands and appends the dollar sign', () => {
+    expect(formatPrice(1060)).toBe(`1${THIN}060${NBSP}$`);
+    expect(formatPrice(2870)).toBe(`2${THIN}870${NBSP}$`);
   });
 
   it('handles values below a thousand', () => {
-    expect(formatPrice(950)).toBe(`950${NBSP}₴`);
+    expect(formatPrice(530)).toBe(`530${NBSP}$`);
   });
 
   it('never uses a plain space, so a price cannot wrap mid-number', () => {
@@ -22,10 +22,6 @@ describe('formatPrice', () => {
     const out = formatPrice(48000);
     expect(out.indexOf(THIN)).toBe(2);
     expect(out.at(-2)).toBe(NBSP);
-  });
-
-  it('labels prices as approximate, per the spec', () => {
-    expect(PRICE_NOTE).toBe('орієнтовна ціна');
   });
 });
 

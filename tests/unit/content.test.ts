@@ -50,11 +50,11 @@ describe('product collection', () => {
 
   it('prices match the spec', () => {
     expect(Object.fromEntries(Object.entries(products).map(([s, p]) => [s, p.data.price]))).toEqual({
-      'bms-m': 24000,
-      'bms-pro': 32000,
-      'bms-nexus': 48000,
-      'bms-quadro': 83000,
-      'bms-magnus': 130000,
+      'bms-m': 550,
+      'bms-pro': 750,
+      'bms-nexus': 1100,
+      'bms-quadro': 2000,
+      'bms-magnus': 3000,
     });
   });
 

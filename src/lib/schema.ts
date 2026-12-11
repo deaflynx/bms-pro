@@ -80,7 +80,7 @@ export function productSchema(
     offers: {
       '@type': 'Offer',
       price: p.price,
-      priceCurrency: 'UAH',
+      priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
       url: absUrl,
       seller: org,

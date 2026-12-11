@@ -2,7 +2,7 @@
 name: BMS Nexus
 tagline: 'Два незалежні канали — можливості BMS m і BMS pro в одному корпусі'
 zones: ['Обличчя', 'Шия', 'Спина']
-price: 48000
+price: 1100
 channels: '2'
 indicator: dual-digital
 control: 'Два аналогові регулятори + цифрова індикація'

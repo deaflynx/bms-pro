@@ -2,14 +2,19 @@
 name: BMS m
 tagline: Базова модель для стимуляції мʼязів обличчя та шиї в домашніх умовах
 zones: ['Обличчя', 'Шия']
-price: 24000
+price: 550
 channels: '1'
 indicator: analog
 control: 'Аналоговий регулятор'
 usage: Дім
 image: '/assets/img/bms-m-card.webp'
 gallery:
-  ['/assets/img/bms-m-1.webp', '/assets/img/bms-m-2.webp', '/assets/img/bms-m-3.webp']
+  [
+    '/assets/img/bms-m-1.webp',
+    '/assets/img/bms-m-2.webp',
+    '/assets/img/bms-m-3.webp',
+    '/assets/img/bms-m-4.webp',
+  ]
 video:
   src: '/assets/video/bms-m-reel.mp4'
   loop: '/assets/video/bms-m-reel-loop.mp4'

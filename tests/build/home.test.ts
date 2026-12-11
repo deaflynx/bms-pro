@@ -17,9 +17,9 @@ describe('homepage', () => {
   });
 
   it('showcases every model with its own slider linking to the product page', () => {
-    // one tabbed gallery per model, each with three detail shots
+    // one tabbed gallery per model: four shots for m, pro and Magnus, three for Nexus, two for Quadro
     expect(markup.match(/data-gallery/g)).toHaveLength(5);
-    expect(markup.match(/class="slide/g)).toHaveLength(15);
+    expect(markup.match(/class="slide/g)).toHaveLength(17);
     for (const name of ['BMS m', 'BMS pro', 'BMS Nexus', 'BMS Quadro', 'BMS Magnus']) {
       expect(markup, name).toContain(`Детальніше про ${name}`);
     }
@@ -63,11 +63,11 @@ describe('homepage', () => {
     for (const w of ['≤20 Вт', '36 Вт', '≤15 ВА', '80 Вт']) expect(markup, w).toContain(w);
   });
 
-  it('shows every price, labelled approximate', () => {
-    for (const p of ['24 000', '32 000', '48 000', '83 000', '130 000']) {
-      expect(markup.replace(/ /g, ' '), p).toContain(p);
+  it('shows every price in dollars', () => {
+    for (const p of ['550 $', '750 $', '1 100 $', '2 000 $', '3 000 $']) {
+      expect(markup.replace(/[\u202f\u00a0]/g, ' '), p).toContain(p);
     }
-    expect(markup).toContain('орієнтовна ціна');
+    expect(markup.toLowerCase()).not.toContain('орієнтовн');
   });
 
   it('includes the three principle diagrams, each with a described label', () => {

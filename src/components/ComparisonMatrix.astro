@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { PRICE_NOTE, formatPrice } from '../lib/format';
+import { formatPrice } from '../lib/format';
 import { frequencyLabel } from '../lib/instrument';
 import { SITE, url } from '../lib/site';
 
@@ -49,12 +49,11 @@ const cols = products.map((p) => ({
     </thead>
     <tbody>
       <tr class="price-row">
-        <th scope="row">Орієнтовна ціна</th>
+        <th scope="row">Ціна</th>
         {
           cols.map((c) => (
             <td class:list={[{ current: c.current }]}>
               <span class="num">{formatPrice(c.data.price)}</span>
-              <span class="sub">{PRICE_NOTE}</span>
             </td>
           ))
         }
@@ -127,7 +126,7 @@ const cols = products.map((p) => ({
   </table>
 </div>
 <p class="matrix-note">
-  Ціни орієнтовні. Точну вартість і терміни виготовлення уточнюйте телефоном.
+  Ціни вказано в доларах США. Терміни виготовлення уточнюйте телефоном.
 </p>
 
 <style>
@@ -223,11 +222,6 @@ const cols = products.map((p) => ({
     font-family: var(--m);
     font-size: 0.88rem;
     font-weight: 500;
-  }
-  .sub {
-    display: block;
-    font-size: 0.68rem;
-    color: var(--steel-2);
   }
   tr.price-row td {
     background: var(--led-dim);

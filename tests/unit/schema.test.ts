@@ -64,15 +64,15 @@ describe('productSchema', () => {
   const p = {
     name: 'BMS Nexus',
     tagline: 'Два незалежні канали',
-    price: 48000,
+    price: 1060,
   };
   const IMG = 'https://bms-pro.com.ua/assets/img/bms-nexus-card.webp';
 
-  it('emits an Offer priced in hryvnia', () => {
+  it('emits an Offer priced in US dollars', () => {
     const s = productSchema(p, 'https://bms-pro.com.ua/products/bms-nexus/', IMG, SITE_URL);
     expect(s['@type']).toBe('Product');
-    expect(s.offers.priceCurrency).toBe('UAH');
-    expect(s.offers.price).toBe(48000);
+    expect(s.offers.priceCurrency).toBe('USD');
+    expect(s.offers.price).toBe(1060);
     expect(s.offers.url).toBe('https://bms-pro.com.ua/products/bms-nexus/');
   });
 

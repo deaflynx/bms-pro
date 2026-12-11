@@ -122,13 +122,6 @@ const DOCS = [
             <a class="btn btn-1" href={`tel:${SITE.phonePrimary}`}>Зателефонувати</a>
             <a class="btn btn-2" href="#compare">Порівняти прилади</a>
           </div>
-          {
-            reel && (
-              <button type="button" class="video-link" data-video-open>
-                ▶ Як працює {bmsM.data.name} — відео
-              </button>
-            )
-          }
         </div>
         {reel && <HeroVideo video={reel} />}
       </div>
@@ -358,28 +351,15 @@ const DOCS = [
   .hero-copy {
     max-width: 640px;
   }
-  .video-link {
-    display: none;
-    margin-top: 1.1rem;
-    padding: 0.4rem 0;
-    background: none;
-    border: 0;
-    font-family: var(--m);
-    font-size: 0.78rem;
-    letter-spacing: 0.06em;
-    color: var(--led);
-    cursor: pointer;
-  }
-  .video-link:hover {
-    text-decoration: underline;
-  }
-  /* narrow screens: the showcase already follows the copy, so the reel is a link to the dialog */
+  /* narrow screens: the reel sits between the copy and the showcase */
   @media (max-width: 940px) {
-    .hero-top :global(.hero-video) {
-      display: none;
+    .hero-top {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.6rem;
     }
-    .video-link {
-      display: inline-block;
+    .hero-top :global(.hero-video) {
+      align-self: center;
     }
   }
   .hero h1 {

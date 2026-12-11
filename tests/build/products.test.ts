@@ -39,11 +39,11 @@ describe('product pages', () => {
     for (const s of SLUGS) expect(markup(s), s).toContain('Усі питання про прилади BMS');
   });
 
-  it('carries Product schema with a hryvnia Offer', () => {
+  it('carries Product schema with a US dollar Offer', () => {
     for (const s of SLUGS) {
       const product = jsonLd(page(s)).find((b) => b['@type'] === 'Product');
       expect(product, `${s} is missing Product schema`).toBeDefined();
-      expect(product.offers.priceCurrency).toBe('UAH');
+      expect(product.offers.priceCurrency).toBe('USD');
       expect(product.offers.price).toBeGreaterThan(0);
       expect(product.offers.url).toContain(`/products/${s}/`);
     }
@@ -86,17 +86,18 @@ describe('product pages', () => {
   it('turns the BMS m photos into a slider with one thumbnail each', () => {
     const m = markup('bms-m');
     expect(m).toContain('data-gallery');
-    expect(m.match(/class="slide/g)).toHaveLength(3);
-    expect(m.match(/data-thumb="/g)).toHaveLength(3);
-    for (const img of ['bms-m-1.webp', 'bms-m-2.webp', 'bms-m-3.webp']) {
+    expect(m.match(/class="slide/g)).toHaveLength(4);
+    expect(m.match(/data-thumb="/g)).toHaveLength(4);
+    for (const img of ['bms-m-1.webp', 'bms-m-2.webp', 'bms-m-3.webp', 'bms-m-4.webp']) {
       expect(m, img).toContain(`/assets/img/${img}`);
     }
   });
 
   it('gives every device a multi-photo slider with controls', () => {
-    for (const slug of ['bms-pro', 'bms-nexus', 'bms-quadro', 'bms-magnus']) {
+    const shots = { 'bms-pro': 4, 'bms-nexus': 3, 'bms-quadro': 2, 'bms-magnus': 4 };
+    for (const [slug, count] of Object.entries(shots)) {
       const m = markup(slug);
-      expect(m.match(/class="slide/g), slug).toHaveLength(3);
+      expect(m.match(/class="slide/g), slug).toHaveLength(count);
       expect(m, slug).toContain('data-thumb=');
       expect(m, slug).toContain('class="nav');
     }
@@ -165,11 +166,12 @@ describe('product pages', () => {
     }
   });
 
-  it('shows the price with the approximate label', () => {
+  it('shows the price in dollars, without an approximate label', () => {
     const m = markup('bms-quadro');
     // U+202F groups the digits, U+00A0 precedes the currency sign
-    expect(m).toContain('83 000 ₴');
-    expect(m).toContain('орієнтовна ціна');
+    expect(m).toContain('2 000 $');
+    expect(m).not.toContain('₴');
+    expect(m.toLowerCase()).not.toContain('орієнтовн');
   });
 
   it('carries no documentation block — the menu leads to the documents page', () => {

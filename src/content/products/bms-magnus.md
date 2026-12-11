@@ -2,13 +2,19 @@
 name: BMS Magnus
 tagline: Стимулятор для ніг — платформа для опрацювання мʼязів ніг, сідниць і спини
 zones: ['Ноги', 'Сідниці', 'Спина']
-price: 130000
+price: 3000
 channels: '1'
 indicator: digital
 control: 'Аналоговий регулятор + цифрова індикація'
 usage: Кабінет, реабілітація
 image: '/assets/img/bms-magnus-card.webp'
-gallery: ['/assets/img/bms-magnus-1.webp', '/assets/img/bms-magnus-2.webp', '/assets/img/bms-magnus-3.webp']
+gallery:
+  [
+    '/assets/img/bms-magnus-1.webp',
+    '/assets/img/bms-magnus-2.webp',
+    '/assets/img/bms-magnus-3.webp',
+    '/assets/img/bms-magnus-4.webp',
+  ]
 specs:
   'Споживана потужність': '80 Вт'
   'Частота коливань': '20–35 Гц'
