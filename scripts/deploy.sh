@@ -14,6 +14,10 @@ cd "$(dirname "$0")/.."
 SITE_URL=https://bms-pro.com.ua BASE_PATH=/ npm run build
 cp deploy/nginx-redirects.conf dist/redirects.conf
 
+# Directories 755, files 644. Set here and carried over by -p, because the rsync that
+# ships with macOS (openrsync) rejects --chmod=D755,F644.
+chmod -R u=rwX,go=rX dist
+
 # mockups are a design artefact for the GitHub Pages preview, not the live site
-rsync -rltpz --delete --chmod=D755,F644 --exclude /mockups dist/ "$DEPLOY_HOST:$DEPLOY_DOCROOT/"
+rsync -rltpz --delete --exclude /mockups dist/ "$DEPLOY_HOST:$DEPLOY_DOCROOT/"
 echo "Deployed to https://bms-pro.com.ua/ — purge the Cloudflare cache to see it."
