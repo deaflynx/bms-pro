@@ -23,11 +23,11 @@ const products = defineCollection({
     included: z.array(z.object({ item: z.string(), qty: z.number().int() })).default([]),
     documents: z.array(z.enum(DOC_TYPES)).default([]),
     order: z.number().int(),
-    /** Self-hosted demo reel: the full cut plays with sound, the loop is a silent lighter copy for the hero. */
+    /** Self-hosted demo reel: the full cut plays with sound; the optional loop is a silent lighter copy for the home hero. */
     video: z
       .object({
         src: z.string(),
-        loop: z.string(),
+        loop: z.string().optional(),
         poster: z.string(),
         title: z.string(),
         description: z.string(),

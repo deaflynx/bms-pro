@@ -206,8 +206,19 @@ describe('product pages', () => {
     expect(v.thumbnailUrl).toMatch(/^https:\/\//);
   });
 
+  it('shows the BMS Magnus reel the same way', () => {
+    const video = markup('bms-magnus').match(/<video[^>]*>/)?.[0] ?? '';
+    expect(video).toContain('preload="none"');
+    expect(video).toContain('controls');
+    expect(markup('bms-magnus')).toContain('/assets/video/bms-magnus-reel.mp4');
+    const v = jsonLd(page('bms-magnus')).find((b) => b['@type'] === 'VideoObject');
+    expect(v.contentUrl).toMatch(/^https:\/\/.*\/assets\/video\/bms-magnus-reel\.mp4$/);
+    expect(v.thumbnailUrl).toMatch(/^https:\/\/.*\/assets\/video\/bms-magnus-reel-poster\.webp$/);
+    expect(v.duration).toBe('PT18S');
+  });
+
   it('adds no video section to models without a reel', () => {
-    for (const s of SLUGS.filter((x) => x !== 'bms-m')) {
+    for (const s of SLUGS.filter((x) => x !== 'bms-m' && x !== 'bms-magnus')) {
       expect(page(s), s).not.toContain('<video');
       expect(jsonLd(page(s)).find((b) => b['@type'] === 'VideoObject'), s).toBeUndefined();
     }

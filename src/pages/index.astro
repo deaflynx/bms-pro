@@ -14,7 +14,9 @@ import { SITE, url } from '../lib/site';
 
 const products = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
 const bmsM = products.find((p) => p.id === 'bms-m')!;
-const reel = bmsM.data.video;
+// the hero needs the silent loop as well as the full cut
+const video = bmsM.data.video;
+const reel = video?.loop ? { ...video, loop: video.loop } : undefined;
 
 const siteUrl = new URL(url('/'), Astro.site).href;
 const listItems = products.map((p) => ({

@@ -15,6 +15,13 @@ gallery:
     '/assets/img/bms-magnus-3.webp',
     '/assets/img/bms-magnus-4.webp',
   ]
+video:
+  src: '/assets/video/bms-magnus-reel.mp4'
+  poster: '/assets/video/bms-magnus-reel-poster.webp'
+  title: 'BMS Magnus у роботі: платформа для ніг, сідниць і спини'
+  description: 'Як працює BMS Magnus: вмикання блока керування та положення тіла на платформі. Частота 20–35 Гц, споживана потужність 80 Вт.'
+  duration: 'PT18S'
+  uploadDate: '2026-12-14'
 specs:
   'Споживана потужність': '80 Вт'
   'Частота коливань': '20–35 Гц'
